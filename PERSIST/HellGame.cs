@@ -159,7 +159,7 @@ namespace HellGame
 
             Camera cam = new Camera(this);
 
-            //the_level = GenerateTutorialLevel(cam, "2");
+            //the_level = GenerateTutorialLevel(cam, "3");
             the_level = GenerateStyxLevel(cam);
 
             Window.Title = "Hell Escape [DEMO]";

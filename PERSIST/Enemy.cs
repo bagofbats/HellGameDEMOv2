@@ -2876,7 +2876,7 @@ namespace HellGame
         private int target_max_y = 304;
 
         private float hp;
-        private int hp_max = 1; //24;
+        private int hp_max = 24;
 
         private int shooter_head = 2;
         private int slowest_head = 0;
@@ -3181,6 +3181,7 @@ namespace HellGame
         private int num_neck_frames = 5;
         private int neck_num = 7;
         private int num_head_frames = 4;
+        private int sheet_orange_oset = 368;
 
         // this one is public
         public float timer = 0f;
@@ -3375,7 +3376,12 @@ namespace HellGame
 
         public void AddProjectile(float x, float y, string type, Rectangle room, bool dir)
         {
-            var temp = new Projectile(new Vector2(x, y), type, this, root, room, dir, new Rectangle(240, 0, 16, 16));
+            Rectangle frame = new Rectangle(240, 0, 16, 16);
+
+            if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
+                frame.Y += sheet_orange_oset;
+
+            var temp = new Projectile(new Vector2(x, y), type, this, root, room, dir, frame);
             temp.LoadAssets(sprite);
             root.AddEnemy(temp);
         }
@@ -3406,6 +3412,9 @@ namespace HellGame
                 Rectangle head_blue_frame = frame;
                 head_blue_frame.X += blue_xoset;
                 head_blue_frame.X += frame.Width * (int)(timer * 10 % num_head_frames);
+
+                if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
+                    head_blue_frame.Y += sheet_orange_oset;
 
                 spriteBatch.Draw(sprite, d_pos, head_blue_frame, Color.White * 0.06f);
             }
@@ -3464,6 +3473,10 @@ namespace HellGame
 
             Rectangle head_frame_tmp = frame;
             head_frame_tmp.X += frame.Width * (int)(timer * 10 % num_head_frames);
+
+            if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
+                head_frame_tmp.Y += sheet_orange_oset;
+
             spriteBatch.Draw(sprite, drawbox, head_frame_tmp, Color.White * opacity);
 
             if (flash)
