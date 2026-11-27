@@ -3682,6 +3682,7 @@ namespace HellGame
                 {
                     cutscene_code[3] = "-";
 
+                    player.SetLastHdir(1);
                     StartDialogue(dialogue_famine_defeated, famine_defeated_bps[famine_defeated_loc], 'c', 25f, true, true, true);
                     famine_defeated_loc++;
                 }
@@ -4273,6 +4274,13 @@ namespace HellGame
                     RemoveEnemy(e);
                     break;
                 }
+        }
+
+        public void ClearProjectiles()
+        {
+            for (int i = enemies.Count - 1; i >= 0; i--)
+                if (enemies[i].GetType() == typeof(Projectile))
+                    RemoveEnemy(enemies[i]);
         }
     }
 

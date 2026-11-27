@@ -2873,7 +2873,6 @@ namespace HellGame
         public float idle_threshold = 2f;
 
         private float target_fudge = 8f;
-        private int target_max_y = 304;
 
         private float hp;
         private int hp_max = 24;
@@ -2904,8 +2903,23 @@ namespace HellGame
 
             room = root.RealGetRoom(pos);
 
-            List<float> timer_vals = new List<float>{ 0, atk_threshold * 0.33f, atk_threshold * 0.66f };
-            float[] timer_init = { 0, 0, 0 };
+            float one_mult = 0.33f;
+            float two_mult = 0.66f;
+
+            if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
+            {
+                atk_threshold *= 0.42f;
+                idle_threshold *= 0.82f;
+
+                one_mult = 0.46f;
+                two_mult = 0.92f;
+            }
+                
+
+            List<float> timer_vals = new List<float>{ 0, 
+                                                      atk_threshold * one_mult, 
+                                                      atk_threshold * two_mult };
+            float[] timer_init = { 0 , 0 , 0 };
 
             // randomize head atk timers
 
@@ -3121,6 +3135,9 @@ namespace HellGame
 
         private void Die(GameTime gameTime)
         {
+            if (!dead)
+                root.ClearProjectiles();
+
             //hurtful = false;
             dead = true;
 
@@ -3162,6 +3179,7 @@ namespace HellGame
         public bool highest = false;
         public bool flash = false;
         private bool draw_blue = false;
+        private bool windup_flag = false;
 
         private float idle_timer = 0f;
         private float atk_timer = 0f;
@@ -3291,6 +3309,8 @@ namespace HellGame
             {
                 SmoothMove(gameTime, windup, 17);
                 frame.Y = 96;
+
+                windup_flag = true;
             }
                 
             else
@@ -3316,6 +3336,16 @@ namespace HellGame
                 {
                     blue_queue_max = 7;
                 }
+
+                if (windup_flag && root.prog_manager.GetFlag(FLAGS.charons_blessing))
+                {
+                    Vector2 tmp_tgt = player.GetPos();
+                    tmp_tgt.Y -= 80;
+                    AddProjectile(pos, "spew", tmp_tgt, famine.room.bounds, false);
+                    tmp_tgt.Y += 96 * 2;
+                    AddProjectile(pos, "spew", tmp_tgt, famine.room.bounds, false);
+                }
+                windup_flag = false;
             }
                 
         }
@@ -3330,17 +3360,39 @@ namespace HellGame
 
             frame.Y = 32;
 
-            if (atk_timer > 0.5f * famine.idle_threshold && !fired)
+            float threshhold = 0.5f;
+            if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
+                threshhold = 0.34f;
+
+            if (atk_timer > threshhold * famine.idle_threshold && !fired)
             {
                 fired = true;
                 atk_timer = 0f;
-                AddProjectile(pos.X, pos.Y, "spew", famine.room.bounds, false);
+                AddProjectile(pos, "spew", player.GetPos(), famine.room.bounds, false);
+
+                if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
+                {
+                    Vector2 tmp_tgt = player.GetPos();
+                    tmp_tgt.Y -= 64;
+                    AddProjectile(pos, "spew", tmp_tgt, famine.room.bounds, false);
+                    tmp_tgt.Y += 80 * 2;
+                    AddProjectile(pos, "spew", tmp_tgt, famine.room.bounds, false);
+                }
             }
             else if (atk_timer > 0.1f * famine.idle_threshold && fired)
             {
                 fired = false;
-                atk_timer = 0f;
-                AddProjectile(pos.X, pos.Y, "spew", famine.room.bounds, false);
+                atk_timer = -99f;
+                AddProjectile(pos, "spew", player.GetPos(), famine.room.bounds, false);
+
+                if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
+                {
+                    Vector2 tmp_tgt = player.GetPos();
+                    tmp_tgt.Y -= 64;
+                    AddProjectile(pos, "spew", tmp_tgt, famine.room.bounds, false);
+                    tmp_tgt.Y += 80 * 2;
+                    AddProjectile(pos, "spew", tmp_tgt, famine.room.bounds, false);
+                }
             }
         }
 
@@ -3374,14 +3426,14 @@ namespace HellGame
             }
         }
 
-        public void AddProjectile(float x, float y, string type, Rectangle room, bool dir)
+        public void AddProjectile(Vector2 pos, string type, Vector2 target, Rectangle room, bool dir)
         {
             Rectangle frame = new Rectangle(240, 0, 16, 16);
 
             if (root.prog_manager.GetFlag(FLAGS.charons_blessing))
                 frame.Y += sheet_orange_oset;
 
-            var temp = new Projectile(new Vector2(x, y), type, this, root, room, dir, frame);
+            var temp = new Projectile(pos, type, target, this, root, room, dir, frame);
             temp.LoadAssets(sprite);
             root.AddEnemy(temp);
         }
@@ -4331,6 +4383,7 @@ namespace HellGame
         private float speed = 2f;
         private Vector2 move;
         private Vector2 diff;
+        private Vector2 target;
         private Rectangle room_bounds;
 
         private bool flash = true;
@@ -4342,7 +4395,7 @@ namespace HellGame
         public Rectangle HitBox
         { get { return new Rectangle((int)pos.X, (int)pos.Y, 12, 12); } }
 
-        public Projectile(Vector2 pos, string type, Enemy boss, Level root, Rectangle room_bounds, bool dir, Rectangle frame)
+        public Projectile(Vector2 pos, string type, Vector2 target, Enemy boss, Level root, Rectangle room_bounds, bool dir, Rectangle frame)
         {
             pogoable = false;
             destroy_projectile = false;
@@ -4355,7 +4408,7 @@ namespace HellGame
             this.dir = dir;
             this.frame = frame;
 
-            Vector2 player_pos = boss.GetPlayerPos();
+            //Vector2 player_pos = boss.GetPlayerPos();
 
             if (type == "aim")
             {
@@ -4367,10 +4420,10 @@ namespace HellGame
 
             if (type == "spew")
             {
-                diff = player_pos - pos + new Vector2(16, 16);
+                diff = target - pos + new Vector2(16, 16);
                 diff.Normalize();
 
-                move = diff * 5;
+                move = diff * 5 * 60;
             }
 
 
@@ -4394,7 +4447,7 @@ namespace HellGame
             if (!HitBox.Intersects(room_bounds))
                 root.RemoveEnemy(this);
 
-            pos += move;
+            pos += move * (float)gameTime.ElapsedGameTime.TotalSeconds * 60 / CONSTANTS.frame_rate;
 
             if (type == "aim" && move.Length() < 5)
             {
