@@ -29,8 +29,6 @@ namespace HellGame
 
         private DeadGuy dead_guy;
 
-        
-
         private BigSlime slimeboss;
         private Lukas_Tutorial lukasboss = null;
 
@@ -134,110 +132,11 @@ namespace HellGame
             new DialogueStruct("Or am I supposed to just--   ", 'd', Color.White, 'p', true, "", 90, 0),
 
             // index 6
-            new DialogueStruct("OH\nTHERE YOU ARE", 'd', Color.Gray, 'c', true, "", 0, 0, 10, true),
-            new DialogueStruct("I WAS WONDERING\nWHEN I WOULD FIND YOU", 'd', Color.Gray, 'c', true, "", 0, 0, 10, true),
+            new DialogueStruct("OH\nTHERE YOU ARE", 'd', Color.Gray, 'c', true, "", 0, 0, 14, true),
+            new DialogueStruct("I WAS WONDERING\nWHEN I WOULD FIND YOU", 'd', Color.Gray, 'c', true, "", 0, 0, 14, true),
 
             // index 8
-            new DialogueStruct("IT HAS BEEN A LONG TIME\nSINCE SOMEONE LIKE YOU\nENTERED THIS PLACE", 'd', Color.Gray, 'c', true),
-
-            // index 9
-            new DialogueStruct("ngh . . .", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("AWAKE?", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("GOOD.", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("who . . . ?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("PERHAPS\nA FORMAL INTRODUCTION\nIS IN ORDER", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("MY NAME\nIS CHARON", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("I AM\nA FERRYMAN", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("THIS IS\nTHE RIVER STYX", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Charon . . .", 'd', Color.White, 'p', false, "", 90, 0),
-
-            // index 18
-            new DialogueStruct("Who? What?\nOh, I get it. I'm dead.\nSo the Greeks were right after all?", 'o', Color.White, 'l', false, "charon1 0|charon1 1|charon1 2"),
-
-            // index 19 -- who what
-            new DialogueStruct("AH\nOF COURSE", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("OF COURSE\nYOU WOULD NOT KNOW", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Just spit it out, man.", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("THIS IS\nTHE LAND OF THE DEAD", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("I AM A SHEPHERD\nFOR LOST SOULS", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("SUCH AS", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("YOU", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Land of the . . .\nSo I'm dead, then?", 'd', Color.White, 'p', true, "", 90, 0),
-
-            // index 27 -- greeks
-            new DialogueStruct("PARTIALLY", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("RIPPLES OF THIS WORLD\nOCCASIONALLY REACH YOURS", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("IT IS FASCINATING\nWHICH ASPECTS\nYOUR KIND IMMORTALIZES", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("AND WHICH\nYOUR KIND\nDISCARDS", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Discards . . .\nSo those stories didn't cover everything down here?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("CORRECT", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("and, if I'm here . . .\nI must be dead?", 'd', Color.White, 'p', true, "", 90, 0),
-
-            // index 33 -- converge
-            new DialogueStruct("ONE WOULD THINK", 'd', Color.Gray, 'c', true),
-            // index 34
-            new DialogueStruct("Yeah, that's what--", 'd', Color.White, 'p', true, "", 90, 0),
-            // index 35
-            new DialogueStruct("Wait, huh?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("REAPER", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("SHE IS THE ONE\nWHO CROSSES\nTHE THRESHHOLD", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("SHE IS THE ONE\nWHO BRINGS THEM", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("BRINGS\nTHE DEAD", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("HERE", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("AND", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("SHE IS FALLIBLE", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("REAPER HAS MADE\nA MISTAKE\nBRINGING YOU HERE", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("YOU ARE\nNOT DEAD", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("YOU ARE\nHER MISTAKE", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Mistake . . .\nSo, are you gonna put me back or what?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("NO", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("What?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("ONLY REAPER\nCROSSES\nTHE THRESHHOLD", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Then get her to do it!\nI don't care!\nI shouldn't be here, so--", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("NO", 'd', Color.Gray, 'c', false),
-            new DialogueStruct(". . .", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("SHE WILL NOT\nDO IT", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("IT WOULD NOT BE\nORDERLY", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Oh, come on!", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("How is it any more 'orderly' to keep me here\nrather than put me back where I belong!", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("SIMPLE", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("THE LIVING\nCAN ENTER\nTHE LAND OF THE DEAD", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("THE LIVING\nCAN NEVER\nLEAVE", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("TO MAINTAIN ORDER\nYOU WILL NOT RETURN", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("TO MAINTAIN ORDER\nYOU WILL BE KILLED", 'd', Color.Gray, 'c', false),
-            new DialogueStruct(". . .", 'd', Color.White, 'p', true, "", 90, 0),
-
-            // index 63
-            new DialogueStruct("Sure are taking your sweet time with it . . .", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("VERY\nFUNNY", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("I AM\nA FERRYMAN", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("KILLING YOU\nIS NOT\nMY JOB", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Then whose job is it?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("DEMONS", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("DEMONS\nWILL KILL YOU", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("( Could've guessed . . . )", 'd', Color.DodgerBlue, 'p', false, "", 90, 0),
-            new DialogueStruct("Well . . .\nAny way I could convince them . . . NOT to do that?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("DISGUISE\nYOURSELF", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Huh?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("WEAR\nTHE MASK\nPROPERLY", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("THEY WILL THINK\nYOU ARE\nONE OF THEM", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Mask . . .\nOh, this thing??", 'd', Color.White, 'p', true, "", 90, 0),
-
-            // index 77
-            new DialogueStruct("You equipped the Demon Mask", 'd', Color.White, 'c', true, "", 0, 0),
-
-            // index 78 
-            new DialogueStruct("You know, you sure are being awfully helpful for someone in league with a bunch of blood-thirsty demons.", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("I AM NOT\nIN LEAGUE\nWITH THEM", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("I DETEST\nREAPER", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("I DETEST\nHER ORDER", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("But not enough to help me get out, huh?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct(". . .", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("THE HEART", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("Pardon?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("THE HEART", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("THAT IS WHERE\nTHE THRESHHOLD\nRESIDES", 'd', Color.Gray, 'c', false),
-            new DialogueStruct("FIND IT\nAND BE FREE", 'd', Color.Gray, 'c', true),
+            new DialogueStruct("IT HAS BEEN A LONG TIME\nSINCE SOMEONE LIKE YOU\nENTERED THIS PLACE", 'd', Color.Gray, '+', true, "", 0, 0, 14, true),
         };
         int[] charon_bps = { 0, 5, 6, 7, 8, 9 };
         private int charon_loc = 0;
@@ -816,20 +715,44 @@ namespace HellGame
                         StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
                         charon_loc++;
                     }
+
+                    if (cutscene_code[2] == "" && !dialogue)
+                    {
+                        StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, false, true, false, true);
+                        cutscene_code[2] = "-";
+                        charon_loc++;
+                    }
+
+                    if (cutscene_code[3] == "" && !dialogue)
+                    {
+                        StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
+                        cutscene_code[3] = "-";
+                        charon_loc++;
+                    }
                 }
 
-                if (cutscene_timer > 0f && cutscene_code[2] == "" && !dialogue)
+                if (cutscene_timer > 1f)
                 {
-                    StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, false, true, false, true);
-                    cutscene_code[2] = "-";
-                    charon_loc++;
+                    if (cutscene_code[4] == "")
+                    {
+                        StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
+                        cutscene_code[4] = "-";
+                        charon_loc++;
+                    }
+
+                    if (cutscene_code[5] == "" && !dialogue)
+                    {
+                        blackout = true;
+                        StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, false);
+                        cutscene_code[5] = "-";
+                        charon_loc++;
+                    }
                 }
 
-                if (cutscene_timer > 0f && cutscene_code[3] == "" && !dialogue)
+                if (cutscene_timer > 1.1f && cutscene_code[6] == "")
                 {
-                    StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
-                    cutscene_code[3] = "-";
-                    charon_loc++;
+                    root.blackout = true;
+                    root.GoToLevel("rm_styx0", "yellow", "charon_cutscene");
                 }
             }
         }

@@ -14,6 +14,9 @@ namespace HellGame
 {
     static class CONSTANTS
     {
+        public const int screen_width = 320;
+        public const int screen_height = 240;
+
         public const float angle30 = 0.523599f;
         public const float angle45 = 0.785398f;
         public const float angle60 = 1.0472f;
@@ -122,6 +125,7 @@ namespace HellGame
                 {("rm_tutorial3", "red"), tutorial_thr },
                 {("rm_tutorial2", "red"), tutorial_two },
                 {("rm_tutorial3", "green"), tutorial_thr },
+                {("rm_styx0", "yellow"), styx_zero },
                 {("rm_styx0", "purple"), styx_zero },
                 {("rm_styx1", "purple"), styx_one },
                 {("rm_styx1", "orange"), styx_one },

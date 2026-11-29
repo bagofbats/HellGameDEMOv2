@@ -41,6 +41,7 @@ namespace HellGame
         public ProgressionManager prog_manager
         { get; protected set; }
         protected bool overlay = true;
+        protected bool blackout = false;
         public string name
         { get; protected set; }
 
@@ -693,6 +694,14 @@ namespace HellGame
                 
             }
 
+            // blackout
+            // kinda makes all of the above wasted work
+            // but like. eh.
+            if (blackout)
+                _spriteBatch.Draw(black,
+                    new Rectangle((int)cam.GetPos().X, (int)cam.GetPos().Y, CONSTANTS.screen_width, CONSTANTS.screen_height),
+                    Color.Black);
+
             // UI stuff
             if (overlay)
             {
@@ -824,6 +833,13 @@ namespace HellGame
                         textDrawPoint = new Vector2(cam.GetPos().X + 160, cam.GetPos().Y + 2);
                     }
 
+                    if (dialogue_loc == '+')
+                    {
+                        // very center justify text
+                        textMiddlePoint = bm_font.MeasureString(dialogue_txt[dialogue_num].text) / 2;
+                        textDrawPoint = new Vector2(cam.GetPos().X + 159, cam.GetPos().Y + 79);
+                    }
+
                     textMiddlePoint.X = (int)textMiddlePoint.X;
                     textMiddlePoint.Y = (int)textMiddlePoint.Y;
 
@@ -863,7 +879,10 @@ namespace HellGame
 
                         if (full_words && (int)dialogue_letter != dialogue_txt[dialogue_num].text.Length)
                         {
-                            if (space_idx != -1)
+                            if (space_idx != -1 && newline_idx != -1)
+                                message = message.Substring(0, Math.Max(space_idx, newline_idx));
+
+                            else if (space_idx != -1)
                                 message = message.Substring(0, space_idx);
 
                             else if (newline_idx != -1)
@@ -897,6 +916,8 @@ namespace HellGame
 
                         if (message.EndsWith('.') && future_msg.EndsWith('.'))
                             dialogue_speed_multiplier = 0.1f;
+                        else if (full_words && message.EndsWith('\n'))
+                            dialogue_speed_multiplier = 0.6f;
                         else
                             dialogue_speed_multiplier = 1.0f;
                     }
