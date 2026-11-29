@@ -337,8 +337,8 @@ namespace HellGame
             flag_map = new Dictionary<FLAGS, bool>()
             {
                 // player flags
-                {FLAGS.knife                , true },
-                {FLAGS.ranged               , true },
+                {FLAGS.knife                , false },
+                {FLAGS.ranged               , false },
                 {FLAGS.mask                 , false },
                 {FLAGS.dash                 , false },
 
@@ -349,7 +349,7 @@ namespace HellGame
                 // boss flags
                 {FLAGS.slime_started        , false },
                 {FLAGS.slime_dead           , false },
-                {FLAGS.lukas_started        , true },
+                {FLAGS.lukas_started        , false },
                 {FLAGS.lukas_defeated       , false },
                 {FLAGS.styx_started         , false },
                 {FLAGS.kanna_started        , false },

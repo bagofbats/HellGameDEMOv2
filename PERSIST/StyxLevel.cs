@@ -247,7 +247,7 @@ namespace HellGame
             // index 84
             new DialogueStruct("H-hey, so you're a ferryman?\nDon't you normally, like\nAsk for payment?", 'd', Color.White, 'p', false, "", 135, 0),
             new DialogueStruct("ONLY FROM THOSE\nWITH SOMETHING\nTO GIVE", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
-            new DialogueStruct("DO YOU?", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("DO YOU?", 'd', Color.Gray, 'p', true, "", 0, 270, 14, true),
 
             // index 87
             new DialogueStruct("No, I'm afraid I don't . . .", 'o', Color.White, 'l', false, "charon2 0"),
@@ -258,7 +258,30 @@ namespace HellGame
             new DialogueStruct("MAY YOU REACH\nWHAT YOU SEEK", 'd', Color.Gray, 'p', true, "", 0, 270, 14, true),
 
             // index 91
-            new DialogueStruct("No, I'm afraid I don't . . .\nI have this coin?", 'o', Color.White, 'l', false, "charon2 0|charon2 1"),
+            new DialogueStruct("I have this coin?\nNo, I'm afraid I don't . . .", 'o', Color.White, 'l', false, "charon2 1|charon2 0"),
+
+            // index 92
+            new DialogueStruct(". . .", 'd', Color.Gray, 'p', false, "", 0, 270, 18),
+            new DialogueStruct("HOW\nQUAINT", 'd', Color.Gray, 'p', false, "", 0, 270, 8, true),
+            new DialogueStruct("Yeah, I found it on the way here.\nFigure I should offer you something since you've\nbeen so helpful . . .", 'd', Color.White, 'p', false, "", 135, 90),
+            new DialogueStruct("I WILL TAKE\nYOUR COIN", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("IN EXCHANGE\nI OFFER\nTHIS", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("MY\nBLESSING", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("Charon holds out a hand.\nIn it, there is a coin.\nOrange flames dance around it.", 'd', Color.White, 'c', false, "", 0, 0),
+            new DialogueStruct("You get the feeling taking this trade\nwill make The Underworld more dangerous.", 'd', Color.White, 'c', false, "", 0, 0),
+            new DialogueStruct("You get the feeling taking this trade\nwill make this game more difficult.", 'd', Color.Orange, 'c', false, "", 0, 0),
+            new DialogueStruct("Take the trade.\nDo not.", 'o', Color.White, 'l', false, "charon3|charon2 0"),
+
+            // index 102
+            new DialogueStruct("Charon's coin dissolves into your hand.", 'd', Color.White, 'c', false, "", 0, 0),
+            new DialogueStruct("You got Charon's Blessing.", 'd', Color.White, 'c', false, "", 0, 0),
+            new DialogueStruct("You felt the Silver Blade grow weaker . . .", 'd', Color.White, 'c', false, "", 0, 0),
+            new DialogueStruct("HOW\nCURIOUS", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("HOW\nSTRANGE", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("YOU\nARE MORE DETERMINED\nTHAN MOST", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("I WILL WATCH YOU\nWITH GREAT INTEREST", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("UNTIL THEN\nFAREWELL, TRAVELER", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("MAY YOU REACH\nWHAT YOU SEEK", 'd', Color.Gray, 'p', true, "", 0, 270, 14, true),
         };
         int[] charon_bps = { 0, 1 };
         private int charon_loc = 0;
@@ -650,7 +673,7 @@ namespace HellGame
         int[] famine_statue_bps = { 0, 2 };
 
         DialogueStruct[] dialogue_pestilence_statue = {
-            new DialogueStruct("A statue of spotted fungus.\nLooks like what you saw in that old tower.", 'd', Color.White, 'c'),
+            new DialogueStruct("A statue of spotted fungus.\nLooks like you've seen this before.", 'd', Color.White, 'c'),
             new DialogueStruct("There is an inscription on the pedestal.", 'd', Color.White, 'c'),
             new DialogueStruct("PESTILENCE, the second primordial\nRotting from what it refuses to cure", 'd', Color.Gray, 'c', true, "", 0, 0, 99999f),
         };
@@ -1855,10 +1878,35 @@ namespace HellGame
             {
                 if (code[1] == "0")
                 {
-                    dialogue_num++;
+                    dialogue_num = 88;
+                    dialogue_letter = 0f;
+
+                    player.ExitCutscene();
+                    cutscene = false;
+                    door_trans = false;
+                    prog_manager.SetFlag(FLAGS.styx_started);
+
+                    return;
+                }
+
+                if (code[1] == "1")
+                {
+                    dialogue_num = 92;
                     dialogue_letter = 0f;
                     return;
                 }
+            }
+
+            if (code[0] == "charon3")
+            {
+                dialogue_num = 102;
+                dialogue_letter = 0f;
+
+                player.ExitCutscene();
+                cutscene = false;
+                door_trans = false;
+                prog_manager.SetFlag(FLAGS.charons_blessing);
+                prog_manager.SetFlag(FLAGS.styx_started);
             }
 
             if (code[0] == "lukas1" && code.Length > 1)
@@ -2297,15 +2345,24 @@ namespace HellGame
                 {
                     cutscene_code[14] = "-";
                     StartDialogue(dialogue_charon, 84, 'c', 25f, true);
+                }
+
+                if (cutscene_timer > 22.7f && cutscene_code[15] == "" && !dialogue)
+                {
+                    cutscene_code[15] = "-";
 
                     if (!prog_manager.GetFlag(FLAGS.journal_secret))
                     {
-                        charon_cutscene = null;
+                        // flag gets set in dialogue option handler
 
-                        player.ExitCutscene();
-                        cutscene = false;
-                        door_trans = false;
-                        prog_manager.SetFlag(FLAGS.styx_started);
+                        StartDialogue(dialogue_charon, 87, 'c', 25f, true);
+
+                        charon_cutscene = null;
+                    }
+
+                    else
+                    {
+                        StartDialogue(dialogue_charon, 91, 'c', 25f, true);
                     }
                 }
 

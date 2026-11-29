@@ -1118,7 +1118,7 @@ namespace HellGame
     {
         private Texture2D sprite;
         private Rectangle frame = new Rectangle(0, 0, 32, 32);
-        private float hp = 1;
+        private float hp = 17;
         private int max_hp = 17;
         new private TutorialLevel root;
 
