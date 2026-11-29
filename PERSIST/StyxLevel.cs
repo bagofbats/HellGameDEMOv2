@@ -337,26 +337,26 @@ namespace HellGame
         };
 
         DialogueStruct[] dialogue_famine_start = {
-            new DialogueStruct("I see. And then?", 'd', Color.Gray, 'l', true, "", 0, 225, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
+            new DialogueStruct("I see. And then?", 'd', Color.Gray, 'l', true, "", 0, 225, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
             new DialogueStruct("Got away from me, I'm afraid.", 'd', Color.White, 'l', true),
-            new DialogueStruct("And you have not seen them since?", 'd', Color.Gray, 'l', true, "", 0, 225, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
+            new DialogueStruct("And you have not seen them since?", 'd', Color.Gray, 'l', true, "", 0, 225, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
             new DialogueStruct("Yes, my lord. I have not.", 'd', Color.White, 'l', true),
-            new DialogueStruct("Lukas . . .", 'd', Color.Gray, 'l', true, "", 0, 225, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
-            new DialogueStruct("You are not a good liar.", 'd', Color.Gray, 'r', true, "", 450, 0, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 3)),
+            new DialogueStruct("Lukas . . .", 'd', Color.Gray, 'l', true, "", 0, 225, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
+            new DialogueStruct("You are not a good liar.", 'd', Color.Gray, 'r', true, "", 450, 0, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 3)),
 
             new DialogueStruct("H-Huh?\nY-y-y-you . . . ?", 'd', Color.White, 'p', true, "", 540, 225),
 
             new DialogueStruct("L-L-Listen, buddy.\nYou g-gotta get out of here.\nReaper, she doesn't", 'd', Color.White, 'p', true, "", 540, 0),
 
-            new DialogueStruct("\"FOR THEM, THE LIVING\"\n\"FOR US, THE DEAD\"\nYou know these words, do you not?", 'd', Color.DeepSkyBlue * 0.8f, 'r', false, "", 450, 135, 25f, new DialogueVFXStruct(Color.DeepSkyBlue, CONSTANTS.reaper_angry_trans, 4)),
-            new DialogueStruct("Your fate is to keep the order.\nYou have already failed once.\nDo not fail again.", 'd', Color.DeepSkyBlue * 0.8f, 'r', true, "", 450, 135, 25f, new DialogueVFXStruct(Color.DeepSkyBlue, CONSTANTS.reaper_angry_trans, 4)),
+            new DialogueStruct("\"FOR THEM, THE LIVING\"\n\"FOR US, THE DEAD\"\nYou know these words, do you not?", 'd', Color.DeepSkyBlue * 0.8f, 'r', false, "", 450, 135, 25f, false, new DialogueVFXStruct(Color.DeepSkyBlue, CONSTANTS.reaper_angry_trans, 4)),
+            new DialogueStruct("Your fate is to keep the order.\nYou have already failed once.\nDo not fail again.", 'd', Color.DeepSkyBlue * 0.8f, 'r', true, "", 450, 135, 25f, false, new DialogueVFXStruct(Color.DeepSkyBlue, CONSTANTS.reaper_angry_trans, 4)),
 
-            new DialogueStruct(". . .", 'd', Color.Gray, 'r', false, "", 450, 45, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
-            new DialogueStruct("Trigo, was it?", 'd', Color.Gray, 'r', false, "", 450, 45, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
-            new DialogueStruct("I apologize.\nI really do.\nIt is not supposed to be this way.", 'd', Color.Gray, 'r', false, "", 450, 180, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
-            new DialogueStruct("But as long as you're here, well . . .", 'd', Color.Gray, 'r', true, "", 450, 45, 25f, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 3)),
+            new DialogueStruct(". . .", 'd', Color.Gray, 'r', false, "", 450, 45, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
+            new DialogueStruct("Trigo, was it?", 'd', Color.Gray, 'r', false, "", 450, 45, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
+            new DialogueStruct("I apologize.\nI really do.\nIt is not supposed to be this way.", 'd', Color.Gray, 'r', false, "", 450, 180, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 2)),
+            new DialogueStruct("But as long as you're here, well . . .", 'd', Color.Gray, 'r', true, "", 450, 45, 25f, false, new DialogueVFXStruct(Color.White, CONSTANTS.reaper_calm_trans, 3)),
 
-            new DialogueStruct("I don't have a choice.", 'd', Color.DeepSkyBlue * 0.8f, 'r', true, "", 450, 135, 25f, new DialogueVFXStruct(Color.DeepSkyBlue, CONSTANTS.reaper_angry_trans, 4)),
+            new DialogueStruct("I don't have a choice.", 'd', Color.DeepSkyBlue * 0.8f, 'r', true, "", 450, 135, 25f, false, new DialogueVFXStruct(Color.DeepSkyBlue, CONSTANTS.reaper_angry_trans, 4)),
         };
         readonly int[] famine_start_bps = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 14 };
         private int famine_dialogue_loc = 0;

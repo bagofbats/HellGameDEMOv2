@@ -125,17 +125,17 @@ namespace HellGame
         DialogueStruct[] dialogue_charon = {
             // index 0
             new DialogueStruct("N-n-no!", 'd', Color.White, 'r', false, "", 180, 135, 10f),
-            new DialogueStruct("I'm . . . \nYou . . . !", 'd', Color.White, 'r', false, "", 180, 135, 10f),
+            new DialogueStruct("I'm . . . \nYou . . . !", 'd', Color.White, 'r', false, "", 180, 135, 15f),
             new DialogueStruct("Me?\nWhat about me?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("You're . . .", 'd', Color.White, 'r', false, "", 180, 135, 10f),
-            new DialogueStruct("Is anyone going to tell me what the hell is going on here?", 'd', Color.White, 'p', true, "", 90, 0),
+            new DialogueStruct("You're . . .", 'd', Color.White, 'r', false, "", 180, 135, 15f),
+            new DialogueStruct("Is anyone going to tell me what the hell is going on\nhere?", 'd', Color.White, 'p', true, "", 90, 0),
 
             // index 5
-            new DialogueStruct("Or am I supposed to just--", 'd', Color.White, 'p', true, "", 90, 0),
+            new DialogueStruct("Or am I supposed to just--   ", 'd', Color.White, 'p', true, "", 90, 0),
 
             // index 6
-            new DialogueStruct("OH\nTHERE YOU ARE", 'd', Color.Orange, 'c'),
-            new DialogueStruct("I WAS WONDERING\nWHEN I WOULD FIND YOU", 'd', Color.Gray, 'c', true),
+            new DialogueStruct("OH\nTHERE YOU ARE", 'd', Color.Gray, 'c', true, "", 0, 0, 10, true),
+            new DialogueStruct("I WAS WONDERING\nWHEN I WOULD FIND YOU", 'd', Color.Gray, 'c', true, "", 0, 0, 10, true),
 
             // index 8
             new DialogueStruct("IT HAS BEEN A LONG TIME\nSINCE SOMEONE LIKE YOU\nENTERED THIS PLACE", 'd', Color.Gray, 'c', true),
@@ -239,7 +239,8 @@ namespace HellGame
             new DialogueStruct("THAT IS WHERE\nTHE THRESHHOLD\nRESIDES", 'd', Color.Gray, 'c', false),
             new DialogueStruct("FIND IT\nAND BE FREE", 'd', Color.Gray, 'c', true),
         };
-        int[] charon_bps = { 0, 2, 7 };
+        int[] charon_bps = { 0, 5, 6, 7, 8, 9 };
+        private int charon_loc = 0;
 
         public TutorialLevel(HellGame root, Rectangle bounds, Player player, List<TiledData> tld, Camera cam, ProgressionManager prog_manager, AudioManager audio_manager, bool debug, string name) : base(root, bounds, player, tld, cam, prog_manager, audio_manager, debug, name) 
         {
@@ -808,6 +809,27 @@ namespace HellGame
                     player.DoAnimate(gameTime);
 
                     lukasboss.Sleep(gameTime);
+
+                    if (cutscene_code[1] == "")
+                    {
+                        cutscene_code[1] = "-";
+                        StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
+                        charon_loc++;
+                    }
+                }
+
+                if (cutscene_timer > 0f && cutscene_code[2] == "" && !dialogue)
+                {
+                    StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, false, true, false, true);
+                    cutscene_code[2] = "-";
+                    charon_loc++;
+                }
+
+                if (cutscene_timer > 0f && cutscene_code[3] == "" && !dialogue)
+                {
+                    StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
+                    cutscene_code[3] = "-";
+                    charon_loc++;
                 }
             }
         }

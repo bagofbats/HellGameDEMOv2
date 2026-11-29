@@ -277,7 +277,7 @@ namespace HellGame
             // dialogue stuff
             if (dialogue)
             {
-                dialogue_letter += (float)gameTime.ElapsedGameTime.TotalSeconds * dialogue_txt[dialogue_num].speed * dialogue_speed_multiplier;
+                dialogue_letter += (float)gameTime.ElapsedGameTime.TotalSeconds * dialogue_txt[dialogue_num].speed * dialogue_speed_multiplier * 60 / CONSTANTS.frame_rate;
                 dialogue_letter = Math.Min(dialogue_letter, dialogue_txt[dialogue_num].text.Length);
 
                 if (dialogue_autoplay && dialogue_letter == dialogue_txt[dialogue_num].text.Length)
@@ -853,8 +853,26 @@ namespace HellGame
 
                     else
                     {
+                        bool full_words = dialogue_txt[dialogue_num].whole_words;
+
                         string message = dialogue_txt[dialogue_num].text.Substring(0, (int)dialogue_letter);
                         string future_msg = dialogue_txt[dialogue_num].text.Substring(0, Math.Min((int)dialogue_letter + 2, dialogue_txt[dialogue_num].text.Length));
+
+                        int space_idx = message.LastIndexOf(' ');
+                        int newline_idx = message.LastIndexOf('\n');
+
+                        if (full_words && (int)dialogue_letter != dialogue_txt[dialogue_num].text.Length)
+                        {
+                            if (space_idx != -1)
+                                message = message.Substring(0, space_idx);
+
+                            else if (newline_idx != -1)
+                                message = message.Substring(0, newline_idx);
+
+                            else
+                                message = "";
+                        }
+
                         _spriteBatch.DrawString(bm_font, message, textDrawPoint, dialogue_txt[dialogue_num].color, 0, textMiddlePoint, 1f, SpriteEffects.None, 0f);
 
                         if (dialogueVFX.transparency != 0f && dialogueVFX.num != 0)
@@ -2139,7 +2157,7 @@ namespace HellGame
 
     public struct DialogueStruct
     {
-        public DialogueStruct(string text, char type, Color color, char loc='l', bool end=false, string opt_code="", int portrait_x=0, int portrait_y=0, float speed=25f, DialogueVFXStruct dialogueVFX=default)
+        public DialogueStruct(string text, char type, Color color, char loc='l', bool end=false, string opt_code="", int portrait_x=0, int portrait_y=0, float speed=25f, bool whole_words = false, DialogueVFXStruct dialogueVFX=default)
         {
             this.text = text;
             this.type = type;
@@ -2150,6 +2168,7 @@ namespace HellGame
             this.opt_code = opt_code;
             this.speed = speed;
             this.dialogueVFX = dialogueVFX;
+            this.whole_words = whole_words;
         }
 
         public string text;
@@ -2160,6 +2179,7 @@ namespace HellGame
         public bool end;
         public string opt_code;
         public float speed;
+        public bool whole_words;
         public DialogueVFXStruct dialogueVFX;
     }
 
