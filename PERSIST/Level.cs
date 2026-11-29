@@ -41,7 +41,7 @@ namespace HellGame
         public ProgressionManager prog_manager
         { get; protected set; }
         protected bool overlay = true;
-        protected bool blackout = false;
+        protected float blackout = 0f;
         public string name
         { get; protected set; }
 
@@ -697,10 +697,10 @@ namespace HellGame
             // blackout
             // kinda makes all of the above wasted work
             // but like. eh.
-            if (blackout)
+            if (blackout != 0f)
                 _spriteBatch.Draw(black,
                     new Rectangle((int)cam.GetPos().X, (int)cam.GetPos().Y, CONSTANTS.screen_width, CONSTANTS.screen_height),
-                    Color.Black);
+                    Color.Black * blackout);
 
             // UI stuff
             if (overlay)

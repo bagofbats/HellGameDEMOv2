@@ -157,6 +157,18 @@
 /processorParam:TextureFormat=Color
 /build:sprites/spr_atk.png
 
+#begin sprites/spr_charon.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:sprites/spr_charon.png
+
 #begin sprites/spr_checkpoint.png
 /importer:TextureImporter
 /processor:TextureProcessor

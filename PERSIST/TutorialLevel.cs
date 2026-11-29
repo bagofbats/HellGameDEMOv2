@@ -126,13 +126,13 @@ namespace HellGame
             new DialogueStruct("I'm . . . \nYou . . . !", 'd', Color.White, 'r', false, "", 180, 135, 15f),
             new DialogueStruct("Me?\nWhat about me?", 'd', Color.White, 'p', false, "", 90, 0),
             new DialogueStruct("You're . . .", 'd', Color.White, 'r', false, "", 180, 135, 15f),
-            new DialogueStruct("Is anyone going to tell me what the hell is going on\nhere?", 'd', Color.White, 'p', true, "", 90, 0),
+            new DialogueStruct("Is anyone going to tell me what the hell is going\non here?", 'd', Color.White, 'p', true, "", 90, 0),
 
             // index 5
             new DialogueStruct("Or am I supposed to just--   ", 'd', Color.White, 'p', true, "", 90, 0),
 
             // index 6
-            new DialogueStruct("OH\nTHERE YOU ARE", 'd', Color.Gray, 'c', true, "", 0, 0, 14, true),
+            new DialogueStruct("THERE YOU ARE", 'd', Color.Gray, 'c', true, "", 0, 0, 14, true),
             new DialogueStruct("I WAS WONDERING\nWHEN I WOULD FIND YOU", 'd', Color.Gray, 'c', true, "", 0, 0, 14, true),
 
             // index 8
@@ -742,7 +742,7 @@ namespace HellGame
 
                     if (cutscene_code[5] == "" && !dialogue)
                     {
-                        blackout = true;
+                        blackout = 1f;
                         StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, false);
                         cutscene_code[5] = "-";
                         charon_loc++;
@@ -752,7 +752,7 @@ namespace HellGame
                 if (cutscene_timer > 1.1f && cutscene_code[6] == "")
                 {
                     root.blackout = true;
-                    root.GoToLevel("rm_styx0", "yellow", "charon_cutscene");
+                    root.GoToLevel("rm_styx0", "yellow", "charon||||||||||||||||||||||||||||||||");
                 }
             }
         }

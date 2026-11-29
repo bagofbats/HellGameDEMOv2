@@ -5129,6 +5129,90 @@ namespace HellGame
         }
     }
 
+    public class Charon_Cutscene : Enemy
+    {
+        new private StyxLevel root;
+
+        private Texture2D sprite;
+        private Rectangle frame = new Rectangle(80, 0, 80, 80);
+        private String type;
+
+        public Rectangle PositionRectangle
+        { get { return new Rectangle((int)pos.X, (int)pos.Y, 80, 80); } }
+
+        private float timer = 0f;
+        private float base_y = 0f;
+        public float hsp
+        { get; set; } = 0f;
+
+        public Charon_Cutscene(Vector2 pos, StyxLevel root, Player player, String type)
+        {
+            this.pos = pos;
+            this.root = root;
+            this.type = type;
+            this.player = player;
+
+            base_y = pos.Y;
+
+            hurtful = false;
+            pogoable = false;
+        }
+
+        public override void LoadAssets(Texture2D sprite)
+        {
+            this.sprite = sprite;
+        }
+
+        public override void Update(GameTime gameTime)
+        {
+            if (type == "boat")
+                UpdateBoat(gameTime);
+        }
+
+        private void UpdateBoat(GameTime gameTime)
+        {
+            float frame_factor = 60 / CONSTANTS.frame_rate;
+            timer += (float)gameTime.ElapsedGameTime.TotalSeconds * frame_factor;
+
+            // gentle float
+            pos.Y = GentleFloat(timer, base_y, 1.2f, 1);
+
+            pos.X += hsp;
+        }
+
+        public override void Draw(SpriteBatch spriteBatch)
+        {
+            spriteBatch.Draw(sprite, PositionRectangle, frame, Color.White);
+        }
+
+        public void SetPos(Vector2 pos)
+        {
+            this.pos = pos;
+        }
+
+        public Vector2 GetPos()
+        {
+            return pos;
+        }
+
+        // trivial overrides
+
+        public override Rectangle GetHitBox(Rectangle input)
+        {
+            return PositionRectangle;
+        }
+
+        public override bool CheckCollision(Rectangle input)
+        {
+            return input.Intersects(PositionRectangle);
+        }
+
+        public override void DebugDraw(SpriteBatch spriteBatch, Texture2D blue)
+        {
+            // nothing
+        }
+    }
+
     public class SmallPlush : Enemy
     {
         Rectangle loc;

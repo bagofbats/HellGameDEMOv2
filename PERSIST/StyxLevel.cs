@@ -22,6 +22,7 @@ namespace HellGame
         private Texture2D tst_styx;
         private Texture2D bg_dark;
         private Texture2D bg_rocks;
+        private Texture2D spr_charon;
         private Texture2D spr_mushroom;
         private Texture2D spr_kanna;
         private Texture2D spr_lukas;
@@ -98,6 +99,7 @@ namespace HellGame
         public Rectangle alice_zone
         { get; private set; } = new Rectangle(0, 0, 0, 0);
 
+        private Charon_Cutscene charon_cutscene = null;
         private Kanna_Boss kanna_boss;
         private Lukas_Cutscene lukas_cutscene = null;
         private ShadePickup shade_pickup = null;
@@ -236,6 +238,8 @@ namespace HellGame
         int[] charon_bps = { 0 };
         private int charon_loc = 0;
 
+        // dialogue structs
+        #region
         DialogueStruct[] dialogue_kanna_fight = {
             new DialogueStruct(". . .", 'd', Color.White, 'r', false, "", 270, 0),
             new DialogueStruct(". . .", 'd', Color.White, 'p', false, "", 135, 90),
@@ -746,7 +750,7 @@ namespace HellGame
             new DialogueStruct("In the meantime,\nthis cutscene is gonna loop forever now.\nSo if I were you, I'd just close the window.", 'd', Color.White, 'r', false, "", 270, 135),
             new DialogueStruct("Ciao!\nUntil next time . . .", 'd', Color.White, 'r', false, "", 270, 0),
         };
-
+        #endregion
 
 
         // dialogue_key is inside the key object -- i know, confusing...
@@ -995,6 +999,14 @@ namespace HellGame
                                 var temp = new Vector2(l.objects[i].x + t.location.X, l.objects[i].y + t.location.Y);
                                 AddKey(new Key(temp, this, key_frame));
                                 key_locations.Add(temp);
+                            }
+
+                            if (l.objects[i].name == "charon" && !prog_manager.GetFlag(FLAGS.styx_started))
+                            {
+                                var temp = new Vector2(l.objects[i].x + t.location.X, l.objects[i].y + t.location.Y);
+                                AddEnemy(new Charon_Cutscene(temp, this, player, "boat"));
+                                enemy_locations.Add(temp);
+                                enemy_types.Add("charon");
                             }
 
                             if (l.objects[i].name == "kanna" && !prog_manager.GetFlag(FLAGS.kanna_defeated))
@@ -1353,6 +1365,7 @@ namespace HellGame
             tst_styx = root.Content.Load<Texture2D>("tilesets/tst_styx");
             bg_dark = root.Content.Load<Texture2D>("bgs/bg_styx");
             bg_rocks = root.Content.Load<Texture2D>("bgs/bg_styx_rocks");
+            spr_charon = root.Content.Load<Texture2D>("sprites/spr_charon");
             spr_mushroom = root.Content.Load<Texture2D>("sprites/spr_mushroom");
             spr_kanna = root.Content.Load<Texture2D>("sprites/spr_kanna");
             spr_lukas = root.Content.Load<Texture2D>("sprites/spr_lukas");
@@ -1361,6 +1374,7 @@ namespace HellGame
             spr_famine = root.Content.Load<Texture2D>("sprites/spr_famine");
             spr_alice = root.Content.Load<Texture2D>("sprites/spr_alice");
 
+            asset_map.Add(typeof(Charon_Cutscene), spr_charon);
             asset_map.Add(typeof(Walker), spr_mushroom);
             asset_map.Add(typeof(Trampoline), spr_mushroom);
             asset_map.Add(typeof(GhostBlock), tst_styx);
@@ -1624,6 +1638,9 @@ namespace HellGame
                                     dialogue_small_plush, prog_manager, this);
                     AddEnemy(temp);
                 }
+
+                if (enemy_types[i] == "charon" && !prog_manager.GetFlag(FLAGS.styx_started))
+                    AddEnemy(new Charon_Cutscene(enemy_locations[i], this, player, "boat"));
 
                 if (enemy_types[i] == "lukas_cutscene_pickup" && !prog_manager.GetFlag(FLAGS.locks))
                     AddEnemy(new Lukas_Cutscene(enemy_locations[i], this, "pickup"));
@@ -2042,6 +2059,69 @@ namespace HellGame
         public override void HandleCutscene(string code, GameTime gameTime, bool start)
         {
             base.HandleCutscene(code, gameTime, start);
+
+            if (cutscene_code[0] == "charon")
+            {
+                if (charon_cutscene != null)
+                    charon_cutscene.Update(gameTime);
+
+                if (cutscene_timer > 0f)
+                {
+                    player.SetNoInput();
+                    player.DoMovement(gameTime);
+                    player.DoAnimate(gameTime);
+
+                    cutscene_cam = true;
+                    cutscene_cam_simple = true;
+
+                    if (cutscene_code[1] == "")
+                    {
+                        root.blackout = true;
+                        blackout = 1f;
+
+                        cutscene_code[1] = "-";
+                        //cutscene_cam_speed = 0.7f;
+                        cutscene_cam_speed = 999999f;
+                        cutscene_cam_pos = new Vector2(0, 400);
+
+                        foreach (Enemy e in enemies)
+                        {
+                            if (e.GetType() == typeof(Charon_Cutscene))
+                                charon_cutscene = (Charon_Cutscene)e;
+                        }
+                    }
+                }
+
+                if (cutscene_timer > 0.1f && charon_cutscene != null)
+                {
+                    // constant motion illusion
+                    //cutscene_cam_speed = 0.7f;
+                    //cutscene_cam_pos = new Vector2(0 + CONSTANTS.screen_width, 400);
+                    charon_cutscene.hsp = 0.5f;
+
+                    if (cam.GetPos().X >= 0 + CONSTANTS.screen_width)
+                    {
+                        //cutscene_cam_speed = 999999f;
+                        //cutscene_cam_pos = new Vector2(0, 400);
+                        charon_cutscene.SetPos(new Vector2(charon_cutscene.GetPos().X - CONSTANTS.screen_width, charon_cutscene.GetPos().Y));
+                    }
+
+                    Rectangle current_room = GetRoom(player.GetPos(player_dead) + new Vector2(16, 16));
+
+                    int tempX = (int)charon_cutscene.GetPos().X - 120;
+                    int tempY = (int)charon_cutscene.GetPos().Y;
+
+                    tempX = Math.Clamp(tempX, current_room.X, current_room.X + current_room.Width - 320);
+                    tempY = Math.Clamp(tempY, current_room.Y, Math.Max(current_room.Y + current_room.Height - 240, current_room.Y));
+
+                    cutscene_cam_pos = new Vector2(tempX, tempY);
+                }
+
+                if (cutscene_timer > 5f && blackout != 0f)
+                {
+                    blackout = Math.Max(1 - ((cutscene_timer - 5) / 8), 0f);
+                }
+            }
 
             if (cutscene_code[0] == "fightkanna")
             {
@@ -3297,6 +3377,14 @@ namespace HellGame
                 }
 
             }
+
+            // blackout
+            // kinda makes all of the above wasted work
+            // but like. eh.
+            if (blackout != 0f)
+                _spriteBatch.Draw(black,
+                    new Rectangle((int)cam.GetPos().X, (int)cam.GetPos().Y, CONSTANTS.screen_width, CONSTANTS.screen_height),
+                    Color.Black * blackout);
 
             // UI stuff
             if (overlay)
