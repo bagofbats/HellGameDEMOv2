@@ -1454,6 +1454,30 @@ namespace HellGame
             }
         }
 
+        public void UpdateDead(GameTime gameTime)
+        {
+            frame.Y = 128;
+            frame_reset = 4;
+
+            float elapsed_time = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            timer += elapsed_time;
+
+            frame.X = 32 * ((int)(timer * 10) % frame_reset);
+
+            vsp = 0.1f * (float)Math.Sin(timer * 2) + 0.04f * Math.Sign(Math.Sin(timer * 2));
+            float vsp_shift_down = Math.Max(0, (y_two - pos.Y) / 10);
+
+            pos.Y += vsp + vsp_shift_down;
+
+            if (flash)
+            {
+                flash_timer += elapsed_time;
+                if (flash_timer > 0.08f)
+                    flash = false;
+            }
+        }
+
         private void Attack(int type, float timer)
         {
             if (type == 0)

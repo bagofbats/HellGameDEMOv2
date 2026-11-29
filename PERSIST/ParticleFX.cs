@@ -589,4 +589,79 @@ namespace HellGame
                 root.RemoveFX(this);
         }
     }
+
+    public class BubbleFX : ParticleFX
+    {
+        private Texture2D img;
+        private Level root;
+        private Rectangle frame;
+        private Rectangle base_frame;
+        private Player player_tgt;
+        private Enemy enemy_tgt;
+        public Color color
+        { get; set; } = Color.White;
+
+        private float timer = 0f;
+        private float float_timer = 0f;
+
+        private new Rectangle pos = new Rectangle(0, 0, 0, 0);
+
+        public BubbleFX(Texture2D img, Level root, Rectangle frame, Player player_tgt=null, Enemy enemy_tgt=null)
+        {
+            this.img = img;
+            this.root = root;
+            this.frame = frame;
+            this.base_frame = frame;
+            this.player_tgt = player_tgt;
+            this.enemy_tgt = enemy_tgt;
+        }
+
+        public override void Draw(SpriteBatch spriteBatch)
+        {
+            Rectangle draw_loc = pos;
+
+            //draw_loc.X = (int)GentleFloatX(float_timer, pos.X, 1, 2);
+            //draw_loc.Y = (int)GentleFloatY(float_timer, pos.Y, 1, 2);
+
+            spriteBatch.Draw(img, draw_loc, frame, color);
+        }
+
+        public override void Update(GameTime gameTime)
+        {
+            if (player_tgt != null)
+            {
+                pos = player_tgt.DrawBox;
+
+                pos.Offset(new Vector2(0, 4));
+            }
+                
+
+            else if (enemy_tgt != null)
+                pos = enemy_tgt.GetHitBox(pos);
+
+            timer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            if (timer > 1.3f)
+                frame.X = base_frame.X + frame.Width;
+            else
+                frame.X = base_frame.X;
+
+            if (timer > 2f)
+                timer = 0f;
+
+            float_timer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        }
+
+        public float GentleFloatX(float timer, float base_x, float amplitude = 4, float speed = 2)
+        {
+            float oset = amplitude * (float)Math.Cos(timer * speed);
+            return base_x + oset;
+        }
+
+        public float GentleFloatY(float timer, float base_y, float amplitude = 4, float speed = 2)
+        {
+            float oset = amplitude * (float)Math.Sin(timer * speed);
+            return base_y + oset;
+        }
+    }
 }

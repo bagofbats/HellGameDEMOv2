@@ -308,7 +308,11 @@ namespace HellGame
             this.last_hdir = last_hdir;
         }
 
-
+        public void SetFrame(int x, int y)
+        {
+            frame.X = x;
+            frame.Y = y;
+        }
 
 
         // helper functions
@@ -333,7 +337,22 @@ namespace HellGame
             down_released = contManager.DOWN_RELEASED;
         }
 
-        
+        public void SmoothMove(GameTime gameTime, Vector2 target, float delta)
+        {
+            float frame_factor = 60 * (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            float x_dif = target.X - pos.X;
+            float y_dif = target.Y - pos.Y;
+
+            pos.X += x_dif / (delta / frame_factor);
+            pos.Y += y_dif / (delta / frame_factor);
+
+            if (Math.Abs(x_dif) < 2)
+                pos.X = target.X;
+
+            if (Math.Abs(y_dif) < 2)
+                pos.Y = target.Y;
+        }
 
         private void Die(GameTime gameTime)
         {

@@ -892,7 +892,13 @@ namespace HellGame
                                 message = dialogue_txt[dialogue_num].text.Substring(0, newline_idx);
 
                             else
+                            {
+                                // bit weird to be modifying dialogue_letter in the draw step
+                                // but it works...
                                 message = dialogue_txt[dialogue_num].text;
+                                dialogue_letter = dialogue_txt[dialogue_num].text.Length;
+                            }
+                                
                         }
 
                         _spriteBatch.DrawString(bm_font, message, textDrawPoint, dialogue_txt[dialogue_num].color, 0, textMiddlePoint, 1f, SpriteEffects.None, 0f);

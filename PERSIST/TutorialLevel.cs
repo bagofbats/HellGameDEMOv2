@@ -31,6 +31,7 @@ namespace HellGame
 
         private BigSlime slimeboss;
         private Lukas_Tutorial lukasboss = null;
+        private Vector2 saved_pos = new Vector2(0, 0);
 
         private int slime_counter = 4;
 
@@ -392,6 +393,10 @@ namespace HellGame
         public override void Update(GameTime gameTime)
         {
             base.Update(gameTime);
+
+            //if (lukasboss != null && dialogue)
+            //    lukasboss.UpdateDead(gameTime);
+
         }
 
         public override void Draw(SpriteBatch _spriteBatch)
@@ -704,13 +709,17 @@ namespace HellGame
                 if (cutscene_timer > 0f)
                 {
                     player.SetNoInput();
-                    player.DoMovement(gameTime);
-                    player.DoAnimate(gameTime);
 
-                    lukasboss.Sleep(gameTime);
+                    if (cutscene_timer < 0.1f)
+                    {
+                        player.DoMovement(gameTime);
+                        player.DoAnimate(gameTime);
+                    }
 
                     if (cutscene_code[1] == "")
                     {
+                        prog_manager.SetFlag(FLAGS.lukas_defeated);
+
                         cutscene_code[1] = "-";
                         StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
                         charon_loc++;
@@ -731,28 +740,52 @@ namespace HellGame
                     }
                 }
 
+                if (cutscene_timer > 0.1f)
+                {
+                    if (cutscene_code[6] == "")
+                    {
+                        saved_pos = player.GetPos();
+                        cutscene_code[6] = "-";
+
+                        var tmp = new BubbleFX(particle_img, this, new Rectangle(64, 80, 32, 32), player);
+                        tmp.color = Color.Purple;
+                        AddFX(tmp);
+                    }
+
+                    player.SmoothMove(gameTime, new Vector2(saved_pos.X, saved_pos.Y - 24), 10);
+                    player.SetFrame(224, 1152);
+                }
+
                 if (cutscene_timer > 1f)
                 {
                     if (cutscene_code[4] == "")
                     {
-                        StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
+                        StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true, false, false);
                         cutscene_code[4] = "-";
                         charon_loc++;
                     }
 
-                    if (cutscene_code[5] == "" && !dialogue)
+                    if (!dialogue)
+                    {
+                        blackout = 1f;
+                    }
+                }
+
+                if (cutscene_timer > 1.14f)
+                {
+                    if (cutscene_code[5] == "")
                     {
                         blackout = 1f;
                         StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, false);
                         cutscene_code[5] = "-";
                         charon_loc++;
                     }
-                }
 
-                if (cutscene_timer > 1.1f && cutscene_code[6] == "")
-                {
-                    root.blackout = true;
-                    root.GoToLevel("rm_styx0", "yellow", "charon||||||||||||||||||||||||||||||||");
+                    if (!dialogue)
+                    {
+                        root.blackout = true;
+                        root.GoToLevel("rm_styx0", "yellow", "charon||||||||||||||||||||||||||||||||");
+                    }
                 }
             }
         }
@@ -760,7 +793,12 @@ namespace HellGame
         public override void DialogueActions(GameTime gameTime)
         {
             if (lukasboss != null)
-                lukasboss.Sleep(gameTime);
+            {
+                if (!prog_manager.GetFlag(FLAGS.lukas_defeated))
+                    lukasboss.Sleep(gameTime);
+                else
+                    lukasboss.UpdateDead(gameTime);
+            }
         }
 
         public void WakeUpSlime(BigSlime slime, GameTime gameTime)

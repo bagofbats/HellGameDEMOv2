@@ -1460,21 +1460,6 @@ namespace HellGame
             if (name == "rm_styx1" && !prog_manager.GetFlag(FLAGS.mask))
                 prog_manager.SetFlag(FLAGS.mask);
 
-            // stupid shit for various cutscenes
-            // bad! but it works?
-            if (charon_cutscene != null && dialogue)
-            {
-                charon_cutscene.Update(gameTime);
-                HandleCharonCutscene();
-                cam.SimpleFollow(cutscene_cam_pos, gameTime, cutscene_cam_speed);
-            }
-
-            if (lukas_cutscene != null && dialogue)
-                lukas_cutscene.Update(gameTime);
-
-            if (reaper_cutscene != null && dialogue)
-                reaper_cutscene.Animate(gameTime);
-
             river_timer += (float)gameTime.ElapsedGameTime.TotalSeconds * 10;
 
             river_frame_oset = (int)river_timer;
@@ -2123,7 +2108,7 @@ namespace HellGame
                 if (cutscene_timer > 16.3f && charon_cutscene != null)
                     charon_cutscene.SetFrame(new Rectangle(0, 0, 80, 80));
 
-                if (cutscene_timer > 16.8f && cutscene_code[3] == "")
+                if (cutscene_timer > 17f && cutscene_code[3] == "")
                 {
                     cutscene_code[3] = "-";
                     StartDialogue(dialogue_charon, charon_bps[charon_loc], 'c', 25f, true);
@@ -3275,6 +3260,24 @@ namespace HellGame
                     alice_boss = null;
                 }
             }
+        }
+
+        public override void DialogueActions(GameTime gameTime)
+        {
+            // stupid shit for various cutscenes
+            // bad! but it works?
+            if (charon_cutscene != null)
+            {
+                charon_cutscene.Update(gameTime);
+                HandleCharonCutscene();
+                cam.SimpleFollow(cutscene_cam_pos, gameTime, cutscene_cam_speed);
+            }
+
+            if (lukas_cutscene != null)
+                lukas_cutscene.Update(gameTime);
+
+            if (reaper_cutscene != null)
+                reaper_cutscene.Animate(gameTime);
         }
 
 
