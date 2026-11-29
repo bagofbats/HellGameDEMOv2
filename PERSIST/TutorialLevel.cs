@@ -710,6 +710,9 @@ namespace HellGame
                 {
                     player.SetNoInput();
 
+                    if (lukasboss != null)
+                        lukasboss.UpdateDead(gameTime);
+
                     if (cutscene_timer < 0.1f)
                     {
                         player.DoMovement(gameTime);

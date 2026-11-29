@@ -191,7 +191,7 @@ namespace HellGame
 
             Checkpoint temp = CheckpointCheckCollision(player.HitBox);
 
-            if (temp != null && (temp.visible || prog_manager.GetActiveCheckpoint() == null))
+            if (temp != null && (temp.visible || prog_manager.GetActiveCheckpoint() == null || prog_manager.GetActiveCheckpoint().root != temp.root))
                 prog_manager.SetActiveCheckpoint(temp);
 
             if (!dialogue && !cutscene)
@@ -1155,6 +1155,11 @@ namespace HellGame
         public bool GetDialogueStatus()
         {
             return dialogue;
+        }
+
+        public bool IsCameraStable()
+        {
+            return cam.stable;
         }
     }
 

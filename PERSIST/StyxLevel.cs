@@ -238,6 +238,27 @@ namespace HellGame
             new DialogueStruct("THE HEART\nOF THE UNDERWORLD", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
             new DialogueStruct("THAT IS WHERE\nTHE THRESHOLD\nRESIDES", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
             new DialogueStruct("FIND IT\nAND BE FREE", 'd', Color.Gray, 'p', true, "", 0, 270, 14, true),
+
+            // index 81
+            new DialogueStruct("THIS IS\nAS FAR AS\nI GO", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("MY RIVER ALONE\nDOES NOT REACH\nTHE HEART", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("Oh . . .", 'd', Color.White, 'p', true, "", 135, 90),
+
+            // index 84
+            new DialogueStruct("H-hey, so you're a ferryman?\nDon't you normally, like\nAsk for payment?", 'd', Color.White, 'p', false, "", 135, 0),
+            new DialogueStruct("ONLY FROM THOSE\nWITH SOMETHING\nTO GIVE", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("DO YOU?", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+
+            // index 87
+            new DialogueStruct("No, I'm afraid I don't . . .", 'o', Color.White, 'l', false, "charon2 0"),
+
+            // index 88
+            new DialogueStruct("THEN I SUPPOSE\nOUR TIME\nIS UP", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("FAREWELL\nTRAVELER", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("MAY YOU REACH\nWHAT YOU SEEK", 'd', Color.Gray, 'p', true, "", 0, 270, 14, true),
+
+            // index 91
+            new DialogueStruct("No, I'm afraid I don't . . .\nI have this coin?", 'o', Color.White, 'l', false, "charon2 0|charon2 1"),
         };
         int[] charon_bps = { 0, 1 };
         private int charon_loc = 0;
@@ -1830,6 +1851,16 @@ namespace HellGame
                 }
             }
 
+            if (code[0] == "charon2" && code.Length > 1)
+            {
+                if (code[1] == "0")
+                {
+                    dialogue_num++;
+                    dialogue_letter = 0f;
+                    return;
+                }
+            }
+
             if (code[0] == "lukas1" && code.Length > 1)
             {
                 if (code[1] == "1")
@@ -2214,11 +2245,69 @@ namespace HellGame
                         cutscene_code[9] = "-";
                         StartDialogue(dialogue_charon, 70, 'c', 25f, true);
                     }
+
+                    if (cutscene_timer <= 22f)
+                        door_trans = true;
                 }
 
                 if (cutscene_timer > 21.7f && charon_cutscene != null)
-                    if (charon_cutscene.GetPos().X < 0 + CONSTANTS.screen_width)
+                    if (charon_cutscene.GetPos().X < CONSTANTS.screen_width / 2)
+                    {
                         charon_cutscene.SetPos(new Vector2(charon_cutscene.GetPos().X + CONSTANTS.screen_width, charon_cutscene.GetPos().Y));
+
+                        Rectangle current_room = GetRoom(player.GetPos(player_dead) + new Vector2(16, 16));
+
+                        int tempX = (int)charon_cutscene.GetPos().X - 120;
+                        int tempY = (int)charon_cutscene.GetPos().Y;
+
+                        tempX = Math.Clamp(tempX, current_room.X, current_room.X + current_room.Width - 320);
+                        tempY = Math.Clamp(tempY, current_room.Y, Math.Max(current_room.Y + current_room.Height - 240, current_room.Y));
+
+                        cutscene_cam_pos = new Vector2(tempX, tempY);
+                    }
+                        
+
+                if (charon_cutscene != null)
+                {
+                    if (charon_cutscene.GetPos().X < 784 && cutscene_timer > 21.8f)
+                    {
+                        cutscene_timer = 21.8f;
+                    }
+
+                    if (charon_cutscene.GetPos().X > (CONSTANTS.screen_width * 2) + 32 && cutscene_code[12] == "")
+                    {
+                        cutscene_code[12] = "-";
+                        StartDialogue(dialogue_charon, 81, 'c', 25f, true);
+                    }
+
+                    if (cutscene_timer > 22f && !dialogue)
+                    {
+
+                        if (cutscene_code[13] == "")
+                        {
+                            cutscene_code[13] = "-";
+                            door_trans = false;
+                            player.SetVsp(-2);
+                        }
+                        charon_cutscene.SetFrame(new Rectangle(240, 0, 80, 80));
+                    }
+                }
+
+                if (cutscene_timer > 22.7f && cutscene_code[14] == "")
+                {
+                    cutscene_code[14] = "-";
+                    StartDialogue(dialogue_charon, 84, 'c', 25f, true);
+
+                    if (!prog_manager.GetFlag(FLAGS.journal_secret))
+                    {
+                        charon_cutscene = null;
+
+                        player.ExitCutscene();
+                        cutscene = false;
+                        door_trans = false;
+                        prog_manager.SetFlag(FLAGS.styx_started);
+                    }
+                }
 
             }
 

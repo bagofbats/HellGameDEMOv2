@@ -5169,6 +5169,12 @@ namespace HellGame
         public float hsp
         { get; set; } = 0f;
 
+        DialogueStruct[] dialogue_boat =
+        {
+            new DialogueStruct("FAREWELL\nTRAVELER", 'd', Color.Gray, 'p', false, "", 0, 270, 14, true),
+            new DialogueStruct("MAY YOU REACH\nWHAT YOU SEEK", 'd', Color.Gray, 'p', true, "", 0, 270, 14, true),
+        };
+
         public Charon_Cutscene(Vector2 pos, StyxLevel root, Player player, String type)
         {
             this.pos = pos;
@@ -5195,6 +5201,18 @@ namespace HellGame
 
         private void UpdateBoat(GameTime gameTime)
         {
+            if (pos.X >= 784)
+            {
+                Rectangle my_room = root.GetRoom(pos);
+                Rectangle player_room = root.GetRoom(root.player.GetPos());
+
+                if (my_room != player_room && root.IsCameraStable())
+                    root.RemoveEnemy(this);
+
+                return;
+            }
+                
+
             timer += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             // gentle float
@@ -5225,6 +5243,12 @@ namespace HellGame
         public void SetFrame(Rectangle frame)
         {
             this.frame = frame;
+        }
+
+        public override void Interact()
+        {
+            if (type == "boat")
+                root.StartDialogue(dialogue_boat, 0, 'p', 14, true);
         }
 
         // trivial overrides

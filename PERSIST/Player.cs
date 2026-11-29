@@ -314,6 +314,11 @@ namespace HellGame
             frame.Y = y;
         }
 
+        public void SetVsp(float vsp)
+        {
+            this.vsp = vsp;
+        }
+
 
         // helper functions
         private void GetInput()
