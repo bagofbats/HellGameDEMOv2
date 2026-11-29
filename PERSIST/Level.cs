@@ -874,22 +874,25 @@ namespace HellGame
                         string message = dialogue_txt[dialogue_num].text.Substring(0, (int)dialogue_letter);
                         string future_msg = dialogue_txt[dialogue_num].text.Substring(0, Math.Min((int)dialogue_letter + 2, dialogue_txt[dialogue_num].text.Length));
 
-                        int space_idx = message.LastIndexOf(' ');
-                        int newline_idx = message.LastIndexOf('\n');
+                        //int space_idx = message.LastIndexOf(' ');
+                        //int newline_idx = message.LastIndexOf('\n');
+
+                        int space_idx = dialogue_txt[dialogue_num].text.IndexOf(' ', (int)dialogue_letter);
+                        int newline_idx = dialogue_txt[dialogue_num].text.IndexOf('\n', (int)dialogue_letter);
 
                         if (full_words && (int)dialogue_letter != dialogue_txt[dialogue_num].text.Length)
                         {
                             if (space_idx != -1 && newline_idx != -1)
-                                message = message.Substring(0, Math.Max(space_idx, newline_idx));
+                                message = dialogue_txt[dialogue_num].text.Substring(0, Math.Min(space_idx, newline_idx));
 
                             else if (space_idx != -1)
-                                message = message.Substring(0, space_idx);
+                                message = dialogue_txt[dialogue_num].text.Substring(0, space_idx);
 
                             else if (newline_idx != -1)
-                                message = message.Substring(0, newline_idx);
+                                message = dialogue_txt[dialogue_num].text.Substring(0, newline_idx);
 
                             else
-                                message = "";
+                                message = dialogue_txt[dialogue_num].text;
                         }
 
                         _spriteBatch.DrawString(bm_font, message, textDrawPoint, dialogue_txt[dialogue_num].color, 0, textMiddlePoint, 1f, SpriteEffects.None, 0f);
