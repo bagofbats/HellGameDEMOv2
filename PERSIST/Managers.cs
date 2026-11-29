@@ -338,8 +338,8 @@ namespace HellGame
                 // player flags
                 {FLAGS.knife                , true },
                 {FLAGS.ranged               , true },
-                {FLAGS.mask                 , true },
-                {FLAGS.dash                 , true },
+                {FLAGS.mask                 , false },
+                {FLAGS.dash                 , false },
 
                 // mechanic flags
                 {FLAGS.jump_blocks          , false },
@@ -348,7 +348,7 @@ namespace HellGame
                 // boss flags
                 {FLAGS.slime_started        , false },
                 {FLAGS.slime_dead           , false },
-                {FLAGS.lukas_started        , false },
+                {FLAGS.lukas_started        , true },
                 {FLAGS.lukas_defeated       , false },
                 {FLAGS.kanna_started        , false },
                 {FLAGS.kanna_defeated       , false },
@@ -373,7 +373,7 @@ namespace HellGame
 
                 // secret flags
                 {FLAGS.journal_secret       , false },
-                {FLAGS.charons_blessing     , true },
+                {FLAGS.charons_blessing     , false },
                 {FLAGS.charon_door          , false },
                 {FLAGS.kanna_plushie        , false },
             };

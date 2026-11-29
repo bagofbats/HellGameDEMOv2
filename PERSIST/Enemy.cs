@@ -1118,7 +1118,7 @@ namespace HellGame
     {
         private Texture2D sprite;
         private Rectangle frame = new Rectangle(0, 0, 32, 32);
-        private float hp = 17;
+        private float hp = 1;
         private int max_hp = 17;
         new private TutorialLevel root;
 
@@ -1161,6 +1161,9 @@ namespace HellGame
         private bool attacking = false;
         private float atk_counter = 0f;
 
+        // kludge fields
+        GameTime saved_gt;
+
         public Rectangle PositionRectangle
         { get { return new Rectangle((int)pos.X, (int)pos.Y, 32, 32); } }
 
@@ -1191,6 +1194,8 @@ namespace HellGame
 
         public override void Update(GameTime gameTime)
         {
+            saved_gt = gameTime;
+
             if (sleep)
                 Sleep(gameTime);
             else
@@ -1493,7 +1498,7 @@ namespace HellGame
                 RemoveProjectile(projectiles[i]);
 
             root.ResetBossHP();
-            root.RemoveEnemy(this);
+            root.DefeatLukas(saved_gt, this);
         }
 
 
