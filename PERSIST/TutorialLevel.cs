@@ -123,14 +123,14 @@ namespace HellGame
 
         DialogueStruct[] dialogue_charon = {
             // index 0
-            new DialogueStruct("N-n-no!", 'd', Color.White, 'r', false, "", 180, 135, 10f),
-            new DialogueStruct("I'm . . . \nYou . . . !", 'd', Color.White, 'r', false, "", 180, 135, 15f),
-            new DialogueStruct("Me?\nWhat about me?", 'd', Color.White, 'p', false, "", 90, 0),
-            new DialogueStruct("You're . . .", 'd', Color.White, 'r', false, "", 180, 135, 15f),
-            new DialogueStruct("Is anyone going to tell me what the hell is going\non here?", 'd', Color.White, 'p', true, "", 90, 0),
+            new DialogueStruct("N-n-no!", 'd', Color.White, 'r', false, "", 180, 270, 10f),
+            new DialogueStruct("I'm . . . \nYou . . . !", 'd', Color.White, 'r', false, "", 180, 315, 15f),
+            new DialogueStruct("Me?\nWhat about me?", 'd', Color.White, 'p', false, "", 45, 0),
+            new DialogueStruct("You're . . .", 'd', Color.White, 'r', false, "", 180, 270, 15f),
+            new DialogueStruct("Is anyone going to tell me what the hell is going\non here?", 'd', Color.White, 'p', true, "", 45, 270),
 
             // index 5
-            new DialogueStruct("Or am I supposed to just--   ", 'd', Color.White, 'p', true, "", 90, 0),
+            new DialogueStruct("Or am I supposed to just--   ", 'd', Color.White, 'p', true, "", 90, 270),
 
             // index 6
             new DialogueStruct("THERE YOU ARE", 'd', Color.Gray, 'c', true, "", 0, 0, 14, true),

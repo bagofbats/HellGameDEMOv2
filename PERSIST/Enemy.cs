@@ -5195,11 +5195,14 @@ namespace HellGame
 
         private void UpdateBoat(GameTime gameTime)
         {
-            float frame_factor = 60 / CONSTANTS.frame_rate;
-            timer += (float)gameTime.ElapsedGameTime.TotalSeconds * frame_factor;
+            timer += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             // gentle float
-            pos.Y = GentleFloat(timer, base_y, 1.2f, 1);
+            if (pos.X < 750)
+                pos.Y = GentleFloat(timer, base_y, 1.2f, 1);
+
+            else if (pos.Y > base_y)
+                pos.Y -= (float)gameTime.ElapsedGameTime.TotalSeconds * 2;
 
             pos.X += hsp * 60 / CONSTANTS.frame_rate;
         }

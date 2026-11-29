@@ -840,6 +840,17 @@ namespace HellGame
                         textDrawPoint = new Vector2(cam.GetPos().X + 159, cam.GetPos().Y + 79);
                     }
 
+                    if (dialogue_loc == 'b')
+                    {
+                        // center justify text with portrait
+
+                        textMiddlePoint = bm_font.MeasureString(dialogue_txt[dialogue_num].text) / 2;
+                        // Vector2 textMiddlePoint = bm_font.MeasureString(dialogue_txt[dialogue_num].Substring(0, (int)dialogue_letter)) / 2;
+                        textDrawPoint = new Vector2(cam.GetPos().X + 159 + 22, cam.GetPos().Y + 21);
+
+                        _spriteBatch.Draw(spr_portrait, portrait_loc, portrait, Color.White);
+                    }
+
                     textMiddlePoint.X = (int)textMiddlePoint.X;
                     textMiddlePoint.Y = (int)textMiddlePoint.Y;
 
