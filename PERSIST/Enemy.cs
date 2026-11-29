@@ -5177,7 +5177,7 @@ namespace HellGame
             // gentle float
             pos.Y = GentleFloat(timer, base_y, 1.2f, 1);
 
-            pos.X += hsp;
+            pos.X += hsp * 60 / CONSTANTS.frame_rate;
         }
 
         public override void Draw(SpriteBatch spriteBatch)
@@ -5193,6 +5193,11 @@ namespace HellGame
         public Vector2 GetPos()
         {
             return pos;
+        }
+
+        public void SetFrame(Rectangle frame)
+        {
+            this.frame = frame;
         }
 
         // trivial overrides
